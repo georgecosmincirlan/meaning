@@ -1,0 +1,393 @@
+/* Meaning — one page, mobile first, no JavaScript.
+   The page darkens rung by rung: paper at "Me", the void at "Everything". */
+
+:root {
+  /* Backgrounds, one per rung — light theme */
+  --bg-0: #f6f3ee;
+  --bg-1: #efeae2;
+  --bg-2: #e3dccf;
+  --bg-3: #cdc4b5;
+  --bg-4: #48423a;
+  --bg-5: #33302b;
+  --bg-6: #0c0b0a;
+  --bg-end: #121110;
+
+  /* Ink */
+  --ink-dark: #1d1b18;
+  --ink-dark-muted: #574f46;
+  --ink-light: #f3efe8;
+  --ink-light-muted: #c3bbb0;
+  --rule-dark: rgb(29 27 24 / 0.18);
+  --rule-light: rgb(243 239 232 / 0.22);
+  --accent: #8a3b1f;        /* on light rungs */
+  --accent-light: #f0a67f;  /* on dark rungs */
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --measure: 38rem;
+  --wide: 68rem;
+  --gutter: 1.25rem;
+  --space: clamp(3rem, 8vw, 6rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-0: #1d1b19;
+    --bg-1: #1a1816;
+    --bg-2: #171513;
+    --bg-3: #131210;
+    --bg-4: #0f0e0d;
+    --bg-5: #0a0909;
+    --bg-6: #000;
+    --bg-end: #0b0a0a;
+    --ink-dark: #ece7df;
+    --ink-dark-muted: #b3aba0;
+    --rule-dark: rgb(236 231 223 / 0.2);
+    --accent: #f0a67f;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-dark-muted: var(--ink-dark);
+    --ink-light-muted: var(--ink-light);
+  }
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--ink-dark);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+@media (min-width: 48em) {
+  body { font-size: 1.1875rem; }
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1em; }
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink-dark);
+  color: var(--bg-0);
+  font-family: var(--sans);
+  z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+
+/* ---------- Masthead and ladder navigation ---------- */
+
+.masthead {
+  padding: var(--space) var(--gutter) calc(var(--space) * 0.6);
+}
+.masthead > * {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(3rem, 15vw, 8rem);
+  margin: 0 0 2rem;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.ladder {
+  list-style: none;
+  counter-reset: rung -1;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+.ladder li { counter-increment: rung; }
+.ladder li:last-child { counter-increment: none; }
+.ladder li::before {
+  content: counter(rung) " ";
+  color: var(--ink-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ladder li:last-child::before { content: "→ "; }
+
+.ladder a {
+  display: inline-block;
+  padding: 0.5rem 0;      /* comfortable touch target */
+  color: var(--ink-dark);
+}
+
+/* ---------- Rungs ---------- */
+
+.rung, .findings {
+  padding: var(--space) var(--gutter);
+  scroll-margin-top: 0;
+}
+
+.inner {
+  max-width: var(--wide);
+  margin: 0 auto;
+}
+
+.inner > h2,
+.inner > .q,
+.inner > .prose,
+.inner > p,
+.inner > .lead,
+.inner > .etym,
+.findings .found {
+  max-width: var(--measure);
+}
+
+.rung h2 {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 1.5rem;
+}
+
+.num {
+  display: inline-block;
+  min-width: 1.5em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.q {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.2;
+  font-style: italic;
+  margin-bottom: 1.5em;
+}
+
+.lead { font-size: 1.25em; }
+
+/* The weight of the writing is the argument: George's own text grows larger
+   and sparser as there is less to say. */
+.rung-1 .prose { font-size: 1em; }
+.rung-2 .prose { font-size: 1.1em; }
+.rung-3 .prose { font-size: 1.15em; }
+.rung-4 .prose { font-size: 1.2em; }
+.rung-5 .prose { font-size: 1.35em; }
+.rung-6 .prose { font-size: clamp(1.75rem, 7vw, 3rem); line-height: 1.2; }
+
+.rung-0 { background: var(--bg-0); }
+.rung-1 { background: var(--bg-1); }
+.rung-2 { background: var(--bg-2); }
+.rung-3 { background: var(--bg-3); }
+.rung-4 { background: var(--bg-4); }
+.rung-5 { background: var(--bg-5); }
+.rung-6 { background: var(--bg-6); }
+.findings { background: var(--bg-end); }
+
+/* Light ink from "The country" down into the void */
+.rung-4, .rung-5, .rung-6, .findings, .colophon {
+  color: var(--ink-light);
+  --ink-dark-muted: var(--ink-light-muted);
+  --rule-dark: var(--rule-light);
+  --accent: var(--accent-light);
+}
+
+/* ---------- Etymology ---------- */
+
+.etym { margin: 0 0 2rem; }
+.etym div {
+  display: grid;
+  gap: 0 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule-dark);
+}
+.etym dt { font-size: 1.5em; font-style: italic; }
+.etym dd { margin: 0; color: var(--ink-dark-muted); }
+
+@media (min-width: 36em) {
+  .etym div { grid-template-columns: 7rem 1fr; align-items: baseline; }
+}
+
+/* ---------- The five other voices: a card grid ---------- */
+
+.voices {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.voices li {
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 1rem;
+  font-size: 0.9375em;
+}
+
+.voices blockquote { margin: 0; }
+.voices blockquote p:first-child::before { content: "“"; }
+.voices blockquote p:first-child::after { content: "”"; }
+
+.orig {
+  font-size: 0.875em;
+  font-style: italic;
+  color: var(--ink-dark-muted);
+}
+
+.who {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.who::before { content: "— "; }
+
+/* ---------- The void ---------- */
+
+.rung-6 { padding-bottom: 0; }
+
+.void {
+  margin: 0;
+  padding: 70vh 0 30vh;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  text-align: center;
+  max-width: none !important;
+}
+
+/* ---------- Findings ---------- */
+
+.findings h2 {
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 400;
+  margin: 0 0 1.5rem;
+}
+
+.findings h2 + p { color: var(--ink-light-muted); }
+
+.found {
+  margin: 2rem 0 var(--space);
+  padding: 0;
+  list-style: none;
+  counter-reset: found;
+}
+
+.found > li {
+  counter-increment: found;
+  border-top: 1px solid var(--rule-light);
+  padding: 1.5rem 0 0.5rem;
+}
+
+.found h3 {
+  font-size: 1.375em;
+  margin: 0 0 0.75rem;
+}
+.found h3::before {
+  content: counter(found) ". ";
+  color: var(--accent-light);
+}
+
+/* Bar chart built from a real table, so it reads without CSS too */
+.bars { margin: 1.5rem 0; }
+.bars table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.875rem; }
+.bars caption { text-align: left; margin-bottom: 0.75rem; color: var(--ink-light-muted); }
+.bars thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bars th { text-align: left; font-weight: 400; padding: 0.25rem 1rem 0.25rem 0; white-space: nowrap; width: 1%; }
+.bars td { padding: 0.25rem 0; }
+.bar {
+  display: block;
+  background: var(--ink-light-muted);
+  color: var(--bg-end);
+  padding: 0.125rem 0.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* widths = average words ÷ 20 */
+.bar-1 { width: 79%; }
+.bar-2 { width: 81%; }
+.bar-3 { width: 82%; }
+.bar-4 { width: 92%; }
+.bar-5 { width: 66%; }
+.bar-6 { width: 74%; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+
+.colophon {
+  background: var(--bg-end);
+  border-top: 1px solid var(--rule-light);
+  padding: 2rem var(--gutter) 3rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--ink-light-muted);
+}
+.colophon p { max-width: var(--wide); margin: 0 auto 0.5rem; }
+
+/* ---------- Print: plain paper, no void ---------- */
+
+@media print {
+  .rung, .findings, .colophon { background: none !important; color: #000 !important; padding: 1rem 0; }
+  .masthead nav, .skip { display: none; }
+  .void { padding: 1rem 0; color: #000; }
+  .bar { background: #ccc; color: #000; }
+  a { color: #000; }
+}
